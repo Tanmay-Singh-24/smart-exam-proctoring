@@ -1,0 +1,18 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# OS/editor
+.DS_Store
+.vscode/
+
+# Runtime outputs
+violations.log
+
+# Optional generated artifacts
+*.mp4
+*.avi

@@ -1,0 +1,36 @@
+PROJECT REPORT: AI-BASED SMART EXAM PROCTORING SYSTEM
+
+1) ABSTRACT
+This project implements a real-time smart proctoring system using computer vision. A webcam feed is analyzed to detect face presence, attention through eye gaze, and mobile phone usage. Suspicious events are shown live and logged with timestamps.
+
+2) APPROACH
+The implementation is modular:
+- face_detection.py: OpenCV Haar Cascade based face counting.
+- eye_tracking.py: MediaPipe iris and eye-corner landmarks for gaze ratio.
+- phone_detection.py: YOLOv8n model for cell phone detection.
+- logger.py: Writes timestamped violation logs.
+- main.py: Integrates all checks in one real-time pipeline.
+
+Detection logic:
+- No face -> "No face detected"
+- More than one face -> "Multiple people detected"
+- Gaze ratio outside [0.30, 0.70] -> "Looking Away"
+- YOLO class "cell phone" with confidence >= 0.35 -> "Mobile phone detected"
+
+A 5-second cooldown is used for each alert type to avoid repeated log spam.
+YOLO inference runs every 3rd frame to improve runtime FPS.
+
+3) FINDINGS
+- The integrated pipeline works in real time on laptop webcam input.
+- Face count, gaze alerting, and phone detection run together in one UI.
+- Violation events are reliably appended to violations.log with timestamps.
+- Frame-skipping for YOLO improves responsiveness without removing phone checks.
+
+4) LIMITATIONS
+- Gaze threshold is heuristic and can vary by camera position and lighting.
+- Haar cascade is lightweight but less robust for non-frontal faces.
+- Phone detection confidence may drop in low light or occlusion.
+- No evidence snapshot/video export in current version.
+
+5) CONCLUSION
+The project provides a practical baseline for AI-assisted exam monitoring. It is modular, extensible, and suitable for further improvement with calibration, stronger detectors, and formal performance evaluation.
